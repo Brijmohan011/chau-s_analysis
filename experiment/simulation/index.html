@@ -1,50 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chua's Circuit | Virtual Laboratory</title>
-<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Labs | Chua’s Circuit Analysis</title>
     <link rel="stylesheet" href="css/main.css">
 </head>
+
 <body>
-<header><div class="kicker">ELECTRONICS • NONLINEAR DYNAMICS • VIRTUAL LAB</div><h1>Chua's Circuit Analysis for Electronic Chaos Generation</h1><p>Interactive numerical experiment · Dimensionless state-space model · Double-scroll attractor</p></header>
-<main>
-<aside class="panel">
-<h2>Experiment Controls</h2>
-<p style="color:var(--muted);font-size:13px">Change model parameters and observe how the chaotic response evolves.</p>
-<div id="controls"></div>
-<div class="buttons"><button id="start">▶ Start</button><button class="secondary" id="pause">Ⅱ Pause</button><button class="secondary" id="reset">↺ Reset</button></div>
-<div class="buttons"><button class="secondary" id="preset">Load classic preset</button><button class="secondary" id="download">Export CSV</button></div>
-<h3>Initial conditions</h3>
-<label>x(0) <span class="value" id="x0v">0.10</span></label><input id="x0" type="range" min="-2" max="2" step=".01" value=".1">
-<label>y(0) <span class="value" id="y0v">0.00</span></label><input id="y0" type="range" min="-2" max="2" step=".01" value="0">
-<label>z(0) <span class="value" id="z0v">0.00</span></label><input id="z0" type="range" min="-3" max="3" step=".01" value="0">
-<p class="note">This is a dimensionless mathematical simulation, not a physical circuit measurement. The component-level schematic is a conceptual reference; real hardware requires component selection, tolerances and safety review.</p>
-</aside>
-<section class="workspace">
-<div class="panel"><h2>Conceptual Chua's Circuit</h2>
-<svg class="diagram" viewBox="0 0 900 230" role="img" aria-label="Conceptual Chua circuit block diagram">
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#35d6e8"/></marker></defs>
-<g fill="none" stroke="#35d6e8" stroke-width="3"><path d="M80 100 H220 M320 100 H440 M540 100 H680" marker-end="url(#arr)"/><path d="M270 100 V165 M490 100 V165" stroke="#ffb454"/><path d="M710 100 V165" stroke="#ffb454"/></g>
-<g fill="#102b43" stroke="#35d6e8" stroke-width="2"><rect x="30" y="65" width="150" height="70" rx="10"/><rect x="220" y="65" width="100" height="70" rx="10"/><rect x="440" y="65" width="100" height="70" rx="10"/><rect x="680" y="65" width="170" height="70" rx="10"/></g>
-<g fill="#eaf3fb" font-size="19" text-anchor="middle" font-weight="600"><text x="105" y="94">Chua diode</text><text x="105" y="118" font-size="13">Nonlinear element</text><text x="270" y="106">C₁</text><text x="490" y="106">L</text><text x="765" y="94">State-space</text><text x="765" y="118" font-size="13">response / plots</text></g>
-<g fill="#ffb454" font-size="14" text-anchor="middle"><text x="270" y="190">v₁ state</text><text x="490" y="190">inductor current</text><text x="710" y="190">C₂ / v₂ state</text></g>
-<text x="450" y="32" text-anchor="middle" fill="#9bb0c4" font-size="14">Conceptual functional representation (not a wiring diagram)</text></svg>
-</div>
-<div class="topgrid">
-<div class="panel"><h2>Time-domain response</h2><div class="canvas-wrap"><canvas id="time"></canvas></div><div class="legend"><span><i class="dot" style="background:#35d6e8"></i>x(t)</span><span><i class="dot" style="background:#ffb454"></i>y(t)</span><span><i class="dot" style="background:#b99cff"></i>z(t)</span></div></div>
-<div class="panel"><h2>Phase-plane portrait</h2><div class="canvas-wrap"><canvas id="phase"></canvas></div><div class="legend"><span><i class="dot" style="background:#35d6e8"></i>x versus y</span></div></div>
-</div>
-<div class="panel wide"><h2>Double-scroll attractor · x versus z</h2><div class="canvas-wrap"><canvas id="attractor"></canvas></div><div class="stats"><div class="stat"><small>Simulation time</small><strong id="clock">0.00</strong></div><div class="stat"><small>Samples</small><strong id="samples">0</strong></div><div class="stat"><small>Current x state</small><strong id="cx">0.100</strong></div></div></div>
-<div class="panel"><h2>Mathematical model</h2>
-<p><b>Dimensionless Chua equations:</b></p>
-<p style="font-family:Georgia,serif;font-size:18px;color:#fff">ẋ = α [y − x − h(x)]</p>
-<p style="font-family:Georgia,serif;font-size:18px;color:#fff">ẏ = x − y + z</p>
-<p style="font-family:Georgia,serif;font-size:18px;color:#fff">ż = −βy</p>
-<p>Piecewise-linear Chua diode characteristic:</p>
-<p style="font-family:Georgia,serif;font-size:17px;color:#fff">h(x) = m₁x + ½(m₀−m₁)(|x+1|−|x−1|)</p>
-<p class="note">α and β control the normalized dynamics; m₀ and m₁ are the inner and outer slopes of the nonlinear characteristic. The classic preset is a commonly used dimensionless parameter set; outcomes depend on integration step and initial conditions.</p>
-</div>
-</section></main><footer>Virtual laboratory demonstration for educational analysis. Use the controls to explore parameter sensitivity, transient behaviour and phase-space structure.</footer>
-<script src="js/main.js"></script>
-</body></html>
+    <header>
+        <div class="hamb">☰</div>
+        <div class="brand">
+            <div class="flask" ><img src="images/Screenshot 2026-12-08 230229.png" alt="" srcset=""></div>
+           
+        </div>
+    </header>
+    <div class="breadcrumb">Engineering <span>›</span> Electronics &amp; Communication <span>›</span> Experiments</div>
+    <div class="shell">
+        <aside id="side">
+            <button class="active" data-page="aim">Aim</button><button data-page="theory">Theory</button><button
+                data-page="pretest">Pretest</button><button data-page="procedure">Procedure</button><button
+                data-page="simulation">Simulation</button><button data-page="observation">Observation</button><button
+                data-page="posttest">Posttest</button><button data-page="references">References</button><button
+                data-page="feedback">Feedback</button>
+        </aside>
+        <main>
+            <h1>Chua’s Circuit Analysis for Electronic Chaos Generation</h1>
+            
+
+            <section class="page active" id="aim">
+                <div class="grid">
+                    <div>
+                        <div class="card" id="card1">
+                            <h2>◉ Aim</h2>
+                            <p>"To study and analyze Chua’s circuit and investigate the generation of chaotic signals by observing its nonlinear dynamic behavior and double-scroll attractor under different circuit parameters.".</p>
+                        </div>
+                     
+                    </div>
+                       
+                </div>
+                
+            </section>
+
+            <section class="page" id="theory">
+                <div class="card">
+                    <h2>Theory of Chua’s Circuit</h2>
+                    <p>Chua’s circuit is a third-order autonomous nonlinear electronic system. A common dimensionless
+                        model is:</p>
+                    <div class="formula">ẋ = α [ y − x − g(x) ]<br>ẏ = x − y + z<br>ż = −β y</div>
+                    <p>Here α and β are system parameters, while g(x) is a piecewise-linear nonlinear function
+                        representing the Chua diode characteristic.</p>
+                    <div class="formula">g(x) = m₁x + ½(m₀−m₁)(|x+1|−|x−1|)</div>
+                    <div class="notice">The attractor depends on the selected parameters and initial conditions.
+                        Different values may produce periodic or chaotic behavior.</div>
+                </div>
+            </section>
+            <section class="page" id="pretest">
+                <div class="card quiz">
+                    <h2>Pretest</h2>
+                    <p>Answer these questions before starting the simulation.</p>
+                    <p><b>1. Chua’s circuit is primarily known for generating:</b></p><label><input type="radio"
+                            name="p1" value="a">Only DC signals</label><label><input type="radio" name="p1"
+                            value="b">Chaotic signals</label><label><input type="radio" name="p1" value="c">Optical
+                        signals</label>
+                    <p><b>2. Which component provides the nonlinear characteristic?</b></p><label><input type="radio"
+                            name="p2" value="a">Chua’s diode</label><label><input type="radio" name="p2" value="b">Ideal
+                        switch</label><label><input type="radio" name="p2" value="c">Battery</label><button class="btn"
+                        style="max-width:180px" onclick="quiz('pre')">Check Answers</button>
+                    <p id="preResult">Your score will appear here.</p>
+                </div>
+            </section>
+            <section class="page" id="procedure">
+                <div class="card">
+                    <h2>Experimental Procedure</h2>
+                    <ol>
+                        <li>Open the simulation and note the default parameter values.</li>
+                        <li>Set α, β, m₀ and m₁ to the values specified by your lab instructor.</li>
+                        <li>Run the simulation and allow the trajectory to develop.</li>
+                        <li>Observe the phase portrait and identify its shape.</li>
+                        <li>Change one parameter at a time and record the resulting behavior.</li>
+                        <li>Compare periodic and chaotic responses.</li>
+                    </ol>
+                    <div class="notice">For a hardware implementation, use the circuit diagram and safe supply limits
+                        provided by your instructor.</div>
+                </div>
+            </section>
+            <section class="page" id="simulation">
+                <div class="card">
+                   <div class="card sim-card">
+                        <div class="sim-head">▶ Interactive Simulation — Double-scroll attractor</div>
+                        <div class="sim-body">
+                            <div class="params">
+                                <h3>Circuit Parameters</h3>
+                                <div class="field">α <input id="alpha" type="number" value="15.6" step=".1"></div>
+                                <div class="field">β <input id="beta" type="number" value="28" step=".1"></div>
+                                <div class="field">m₀ <input id="m0" type="number" value="-1.143" step=".001"></div>
+                                <div class="field">m₁ <input id="m1" type="number" value="-0.714" step=".001"></div>
+                                <button class="btn" onclick="runSim()">▶ Run Simulation</button><button class="btn alt"
+                                    onclick="resetSim()">⟳ Reset</button>
+                                <div class="notice" style="margin-top:12px">Dimensionless model parameters. This
+                                    visualization is a learning simulation, not a physical circuit measurement.</div>
+                            </div>
+                            <div><canvas id="plot" width="760" height="420"></canvas>
+                                <p style="font-size:12px;color:#637789;margin:8px 2px">Phase portrait: x₁ versus x₂
+                                    (dimensionless state variables)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="page" id="observation">
+                <div class="card">
+                    <h2>Observation Table</h2>
+                    <p>Record your observations while varying one parameter at a time.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Trial</th>
+                                <th>α</th>
+                                <th>β</th>
+                                <th>Observed behavior</th>
+                            </tr>
+                        </thead>
+                        <tbody id="obs">
+                            <tr>
+                                <td>1</td>
+                                <td>15.6</td>
+                                <td>28</td>
+                                <td>Double-scroll (illustrative)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="actions"><button class="btn" style="max-width:180px" onclick="addObs()">Add observation
+                            row</button></div>
+                </div>
+            </section>
+            <section class="page" id="posttest">
+                <div class="card quiz">
+                    <h2>Posttest</h2>
+                    <p><b>1. Chua’s circuit is a:</b></p><label><input type="radio" name="q1" value="a">Third-order
+                        nonlinear dynamical system</label><label><input type="radio" name="q1" value="b">Purely
+                        mechanical system</label><label><input type="radio" name="q1" value="c">Digital counter</label>
+                    <p><b>2. A phase portrait plots:</b></p><label><input type="radio" name="q2" value="a">State
+                        variables against each other</label><label><input type="radio" name="q2" value="b">Only time
+                        against date</label><label><input type="radio" name="q2" value="c">Component
+                        prices</label><button class="btn" style="max-width:180px" onclick="quiz('post')">Submit
+                        Test</button>
+                    <p id="postResult">Your score will appear here.</p>
+                </div>
+            </section>
+            <section class="page" id="references">
+                <div class="card">
+                    <h2>References</h2>
+                    <ul>
+                        <li>Chua, L. O. (1992), The Genesis of Chua’s Circuit.</li>
+                        <li>Nonlinear dynamics and chaos course textbook.</li>
+                        <li>Your institution’s Electronics and Communication laboratory manual.</li>
+                    </ul>
+                    <p>Replace or supplement these with the exact sources prescribed by your course.</p>
+                </div>
+            </section>
+            <section class="page" id="feedback">
+                <div class="card">
+                    <h2>Feedback</h2>
+                    <p>Share your feedback about this virtual experiment.</p><textarea id="feedbackText" rows="5"
+                        style="width:100%;border:1px solid #cbd9e3;border-radius:7px;padding:12px;font:inherit"
+                        placeholder="Write your feedback..."></textarea><button class="btn" style="max-width:180px"
+                        onclick="sendFeedback()">Submit Feedback</button>
+                    <p id="feedbackResult"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>© Virtual Labs | Electronics &amp; Communication · Educational UI prototype</footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
