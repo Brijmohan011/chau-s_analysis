@@ -3,7 +3,7 @@
 
 <b>Discipline | <b>INFORMATION TECHNOLOGY
 :--|:--|
-<b> Lab | <b> <a href="experiment/simulation/index.html"> Chua’s Circuit Analysis for Electronic Chaos Generation.</a>
+<b> Lab | <b> <a href="https://brijmohan011.github.io/chau-s_analysis/experiment/simulation/index.html"> Chua’s Circuit Analysis for Electronic Chaos Generation.</a>
 <b> Experiment 1|     <b> Chua’s Circuit Analysis for Electronic Chaos Generation.
 
 ### About the Experiment 
