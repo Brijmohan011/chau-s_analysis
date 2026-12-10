@@ -2,37 +2,173 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "In the dimensionless Chua’s circuit equations, what does the function g(x) represent?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "Piecewise-linear characteristic of Chua’s diode",
+        "b": "Linear resistance of the inductor coil",
+        "c": "External sinusoidal forcing input",
+        "d": "Thermal noise voltage across C1"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Correct! g(x) = m1*x + 0.5*(m0 - m1)*(|x + 1| - |x - 1|) models Chua’s diode nonlinearity.",
+        "b": "Incorrect. Inductor losses are not represented by g(x).",
+        "c": "Incorrect. Chua’s circuit is autonomous and has no external sinusoidal forcing.",
+        "d": "Incorrect. g(x) is a deterministic nonlinear function, not noise."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "What famous attractor shape is observed in the phase plane for default parameters (α = 15.6, β = 28, m₀ = -1.143, m₁ = -0.714)?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "Double-scroll chaotic attractor",
+        "b": "Single circular limit cycle",
+        "c": "Straight diagonal line",
+        "d": "Single stationary equilibrium point"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Correct! At α = 15.6 and β = 28, trajectories spiral around two equilibrium regions forming the double-scroll attractor.",
+        "b": "Incorrect. A single limit cycle corresponds to periodic, non-chaotic motion.",
+        "c": "Incorrect. A diagonal line only occurs if state variables are linearly proportional.",
+        "d": "Incorrect. The system oscillates chaotically rather than settling at a single fixed point."
       },
-      "correctAnswer": "c",
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "A phase portrait in Chua’s circuit simulation plots:",
+      "answers": {
+        "a": "One state variable against another (e.g., x versus y)",
+        "b": "Simulation runtime against computer CPU temperature",
+        "c": "Resistor color codes against resistance values",
+        "d": "Component cost against frequency"
+      },
+      "explanations": {
+        "a": "Correct! A phase portrait displays trajectories in state space by plotting state variables (like x and y) against each other.",
+        "b": "Incorrect. Phase portraits represent mathematical state variables.",
+        "c": "Incorrect. This has nothing to do with dynamical systems.",
+        "d": "Incorrect. Economic metrics are unrelated to phase portraits."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What route to chaos is commonly observed in Chua’s circuit as the parameter α is gradually varied?",
+      "answers": {
+        "a": "Period-doubling bifurcation cascade",
+        "b": "Instantaneous DC short-circuit",
+        "c": "Purely linear amplitude decay",
+        "d": "Step-function quantization"
+      },
+      "explanations": {
+        "a": "Correct! Varying α causes equilibrium → limit cycle → period-1, period-2, period-4 → spiral Rössler-type → double-scroll chaos.",
+        "b": "Incorrect. Varying α changes bifurcation regimes smoothly rather than causing a short-circuit.",
+        "c": "Incorrect. Oscillations grow and bifurcate rather than decaying linearly.",
+        "d": "Incorrect. The system remains continuous-time analog."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "In the dimensionless parameter α = C₂ / C₁, how does decreasing capacitor C₁ affect α?",
+      "answers": {
+        "a": "α increases",
+        "b": "α decreases",
+        "c": "α remains constant",
+        "d": "α becomes zero"
+      },
+      "explanations": {
+        "a": "Correct! Since α = C₂ / C₁, decreasing the denominator C₁ increases the value of α.",
+        "b": "Incorrect. α is inversely proportional to C₁.",
+        "c": "Incorrect. Changing C₁ directly alters the ratio C₂ / C₁.",
+        "d": "Incorrect. α only approaches zero if C₂ approaches zero."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens to the trajectory if α is reduced significantly below the critical bifurcation threshold (e.g., α = 5)?",
+      "answers": {
+        "a": "The trajectory converges to a stable equilibrium point or simple periodic orbit",
+        "b": "The double-scroll attractor doubles into four scrolls",
+        "c": "The frequency becomes infinite",
+        "d": "The circuit turns into an ideal voltage source"
+      },
+      "explanations": {
+        "a": "Correct! For small α, damping dominates and the trajectory settles into a steady fixed point or simple limit cycle.",
+        "b": "Incorrect. Multi-scroll attractors require additional breakpoints in g(x), not smaller α.",
+        "c": "Incorrect. Oscillation frequency remains finite.",
+        "d": "Incorrect. Circuit topology does not change."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "In the nonlinear function g(x), what do m₀ and m₁ represent?",
+      "answers": {
+        "a": "Inner and outer slopes of the piecewise-linear Chua’s diode curve",
+        "b": "Masses of two coupled pendulums",
+        "c": "Initial and final simulation timestamps",
+        "d": "Inductance values of two coils"
+      },
+      "explanations": {
+        "a": "Correct! m₀ is the slope in the inner region (|x| < 1) and m₁ is the slope in the outer regions (|x| > 1).",
+        "b": "Incorrect. Chua's circuit is an electronic system, not a mechanical pendulum.",
+        "c": "Incorrect. Time bounds are controlled by simulation steps and dt.",
+        "d": "Incorrect. Chua's circuit has only one inductor."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which characteristic of the frequency spectrum confirms chaotic behavior in Chua’s circuit?",
+      "answers": {
+        "a": "Broadband, continuous noise-like spectrum",
+        "b": "A single sharp spectral peak at DC (0 Hz)",
+        "c": "Only one discrete fundamental frequency line",
+        "d": "Zero energy across all frequencies"
+      },
+      "explanations": {
+        "a": "Correct! Because chaotic waveforms are aperiodic, their FFT frequency spectrum is continuous and broadband.",
+        "b": "Incorrect. A single peak at 0 Hz indicates a constant DC signal.",
+        "c": "Incorrect. A single discrete line indicates a pure periodic sine wave.",
+        "d": "Incorrect. Active chaotic oscillations carry continuous signal power."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why are two trajectories starting from nearly identical initial conditions (e.g., x₀ = 0.100 vs x₀ = 0.101) useful for verifying chaos?",
+      "answers": {
+        "a": "They diverge exponentially over time, proving sensitive dependence on initial conditions",
+        "b": "They remain completely identical forever",
+        "c": "One trajectory stops at zero while the other goes to infinity",
+        "d": "They prove the circuit is purely linear"
+      },
+      "explanations": {
+        "a": "Correct! Exponential divergence (positive Lyapunov exponent) is the hallmark signature of deterministic chaos.",
+        "b": "Incorrect. Identical evolution only happens if initial conditions are exact or the system is non-chaotic.",
+        "c": "Incorrect. Both trajectories stay bounded within the strange attractor.",
+        "d": "Incorrect. Linear systems cannot exhibit sensitive divergence on a bounded attractor."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which practical engineering application directly utilizes Chua’s chaotic signals?",
+      "answers": {
+        "a": "Secure chaos-based communication and signal masking",
+        "b": "50 Hz domestic AC power transmission",
+        "c": "Precision DC voltage regulation",
+        "d": "Linear audio power amplification"
+      },
+      "explanations": {
+        "a": "Correct! Chaotic signals are broadband and unpredictable, making them ideal for secure communications and encryption.",
+        "b": "Incorrect. Power grids require stable, single-frequency 50/60 Hz sinusoidal waveforms.",
+        "c": "Incorrect. Voltage regulators require ripple-free constant DC output.",
+        "d": "Incorrect. Audio amplifiers require high linearity without chaotic distortion."
+      },
+      "correctAnswer": "a",
       "difficulty": "beginner"
     }
   ]

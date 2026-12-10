@@ -420,3 +420,97 @@ footer {
         font-size: 22px
     }
 }
+
+/* Quiz Right / Wrong Review Styling */
+.quiz-item {
+    border: 1px solid #e1e9ef;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    background: #fbfdfe;
+    transition: border-color 0.2s, background 0.2s;
+}
+.quiz-item.item-correct {
+    border-left: 5px solid #1e9e4a;
+    background: #f3fbf6;
+}
+.quiz-item.item-wrong {
+    border-left: 5px solid #d93025;
+    background: #fdf4f3;
+}
+.quiz-item.item-unanswered {
+    border-left: 5px solid #f58220;
+    background: #fffaf3;
+}
+.quiz-q {
+    margin: 0 0 10px !important;
+    color: #1c3244 !important;
+    font-size: 15.5px !important;
+}
+.quiz-opt {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 11px;
+    margin: 6px 0 !important;
+    border: 1px solid #dce6ee;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+.quiz-opt:hover {
+    background: #f2f8fc;
+    border-color: #9ec5df;
+}
+.quiz-opt input {
+    margin-top: 3px;
+}
+.quiz-opt.opt-right {
+    background: #e3f7ea !important;
+    border-color: #1e9e4a !important;
+    color: #115c2b !important;
+    font-weight: 600;
+}
+.quiz-opt.opt-wrong {
+    background: #fde8e7 !important;
+    border-color: #d93025 !important;
+    color: #9b1c14 !important;
+    font-weight: 600;
+}
+.quiz-feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+.quiz-feedback.show {
+    display: block;
+}
+.quiz-feedback.fb-right {
+    background: #e6f6ec;
+    color: #136330;
+    border: 1px solid #b6e3c6;
+}
+.quiz-feedback.fb-wrong {
+    background: #fdeaea;
+    color: #9e1c15;
+    border: 1px solid #f4bebe;
+}
+.quiz-feedback.fb-unanswered {
+    background: #fff4e4;
+    color: #8a4b08;
+    border: 1px solid #f7d5a3;
+}
+.score-banner {
+    margin-top: 16px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: #f2f8fc;
+    border: 1px solid #cfe2ef;
+    font-size: 15px;
+    font-weight: 600;
+    color: #184e73;
+}

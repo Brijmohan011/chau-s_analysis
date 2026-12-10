@@ -2,38 +2,174 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "Chua’s circuit is primarily known for generating:",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "Only constant DC signals",
+        "b": "Chaotic electronic signals",
+        "c": "Purely optical signals",
+        "d": "Digital clock pulses"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Incorrect. Chua’s circuit generates time-varying nonlinear and chaotic waveforms rather than constant DC.",
+        "b": "Correct! Chua’s circuit is the simplest autonomous electronic circuit capable of generating chaotic signals.",
+        "c": "Incorrect. It is a purely electronic RLC-diode circuit, not an optical system.",
+        "d": "Incorrect. It produces continuous analog chaotic oscillations, not digital clock pulses."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which component provides the essential nonlinear characteristic in Chua’s circuit?",
+      "answers": {
+        "a": "Chua’s diode (piecewise-linear nonlinear resistor)",
+        "b": "Ideal mechanical switch",
+        "c": "Linear carbon resistor",
+        "d": "DC voltage battery"
+      },
+      "explanations": {
+        "a": "Correct! Chua’s diode acts as a locally active, piecewise-linear nonlinear resistor essential for chaos.",
+        "b": "Incorrect. An ideal switch is not used as the continuous nonlinear element in Chua's circuit.",
+        "c": "Incorrect. A standard linear resistor follows Ohm's law and cannot produce nonlinearity.",
+        "d": "Incorrect. A battery supplies DC bias/power, not the nonlinear V-I characteristic."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "How many energy-storage elements (capacitors and inductors) are present in a standard Chua’s circuit?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "One (1 capacitor)",
+        "b": "Two (1 capacitor and 1 inductor)",
+        "c": "Three (2 capacitors and 1 inductor)",
+        "d": "Four (2 capacitors and 2 inductors)"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Incorrect. A first-order autonomous circuit cannot exhibit chaos.",
+        "b": "Incorrect. By the Poincaré–Bendixson theorem, a second-order autonomous system cannot be chaotic.",
+        "c": "Correct! Two capacitors (C1, C2) and one inductor (L) make Chua's circuit a third-order autonomous system.",
+        "d": "Incorrect. Standard Chua's circuit requires only three energy storage elements."
       },
       "correctAnswer": "c",
       "difficulty": "beginner"
+    },
+    {
+      "question": "What is the minimum order required for an autonomous continuous-time dynamical system to exhibit chaos?",
+      "answers": {
+        "a": "First order",
+        "b": "Second order",
+        "c": "Third order",
+        "d": "Fifth order"
+      },
+      "explanations": {
+        "a": "Incorrect. First-order autonomous systems only converge to equilibria or diverge.",
+        "b": "Incorrect. Second-order autonomous continuous systems can only have fixed points or limit cycles.",
+        "c": "Correct! Three state variables (third order) are the minimum required for chaos in autonomous continuous systems.",
+        "d": "Incorrect. While fifth-order systems can be chaotic, the minimum order is three."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "In Chua’s circuit, what is the Voltage–Current (V–I) characteristic of Chua’s diode?",
+      "answers": {
+        "a": "Strictly linear with positive slope",
+        "b": "Piecewise-linear with negative differential resistance",
+        "c": "Exponential like a standard PN junction diode",
+        "d": "Constant current independent of voltage"
+      },
+      "explanations": {
+        "a": "Incorrect. A positive linear resistor only dissipates energy and cannot sustain oscillations.",
+        "b": "Correct! Chua’s diode has a three-segment piecewise-linear V–I curve with negative slopes (m0 and m1).",
+        "c": "Incorrect. Unlike a standard PN diode, Chua's diode is realized using op-amps/transistors to form a piecewise-linear curve.",
+        "d": "Incorrect. That describes an ideal current source, not Chua's diode."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why must Chua’s diode behave as a 'locally active' element?",
+      "answers": {
+        "a": "To supply energy to sustain oscillations against passive losses",
+        "b": "To step down the AC mains voltage",
+        "c": "To store magnetic flux in the circuit",
+        "d": "To rectify AC signals into pure DC"
+      },
+      "explanations": {
+        "a": "Correct! Local activity (negative resistance) injects energy into the LC/RC network to offset dissipation in R.",
+        "b": "Incorrect. Chua's diode does not act as a step-down transformer.",
+        "c": "Incorrect. Magnetic flux is stored by the inductor L, not Chua's diode.",
+        "d": "Incorrect. It is not used as a power rectifier."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which fundamental property defines deterministic chaos?",
+      "answers": {
+        "a": "High sensitivity to initial conditions",
+        "b": "Purely random external noise input",
+        "c": "Strictly periodic sinusoidal output",
+        "d": "Complete independence from circuit parameters"
+      },
+      "explanations": {
+        "a": "Correct! Even tiny differences in initial conditions grow exponentially, making long-term prediction impossible.",
+        "b": "Incorrect. Chaos arises deterministically from nonlinear equations without any random external noise.",
+        "c": "Incorrect. Chaotic signals are aperiodic, not periodic sine waves.",
+        "d": "Incorrect. Chaotic behavior is strongly dependent on circuit parameter values."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which linear passive components are connected alongside Chua’s diode in the classic circuit?",
+      "answers": {
+        "a": "Two capacitors, one inductor, and one linear resistor",
+        "b": "One transformer and two diodes",
+        "c": "Three inductors and zero capacitors",
+        "d": "Two voltage sources and one thermistor"
+      },
+      "explanations": {
+        "a": "Correct! The classic topology consists of C1, C2, L, a linear resistor R, and Chua's diode NR.",
+        "b": "Incorrect. No transformer is part of the classic Chua's circuit.",
+        "c": "Incorrect. Chua's circuit uses two capacitors and one inductor.",
+        "d": "Incorrect. A thermistor is not used in Chua's circuit."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does an 'autonomous' electronic circuit mean?",
+      "answers": {
+        "a": "It operates without any external time-varying driving signal",
+        "b": "It requires an external function generator to force oscillations",
+        "c": "It contains no active power supply",
+        "d": "It automatically repairs damaged components"
+      },
+      "explanations": {
+        "a": "Correct! An autonomous circuit has no external AC/time-dependent input; oscillations arise internally.",
+        "b": "Incorrect. Circuits driven by an external AC signal are non-autonomous.",
+        "c": "Incorrect. Active elements (like op-amps in Chua's diode) still require DC bias power.",
+        "d": "Incorrect. Autonomy in dynamical systems refers to time-invariance of governing equations."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "How is Chua’s diode typically constructed in a practical hardware laboratory?",
+      "answers": {
+        "a": "Using operational amplifiers (op-amps) and linear resistors",
+        "b": "Using a single Zener diode",
+        "c": "Using a step-up autotransformer",
+        "d": "Using an electrolytic capacitor"
+      },
+      "explanations": {
+        "a": "Correct! Two op-amps and six linear resistors (Kennedy's implementation) are commonly used to build Chua's diode.",
+        "b": "Incorrect. A single Zener diode does not provide the required three-segment negative resistance curve.",
+        "c": "Incorrect. Transformers are linear magnetic devices.",
+        "d": "Incorrect. Capacitors are linear reactive elements."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
     }
   ]
 }
