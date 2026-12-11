@@ -514,3 +514,83 @@ footer {
     font-weight: 600;
     color: #184e73;
 }
+.theory-container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .theory-section {
+            margin-bottom: 22px;
+        }
+        .theory-section h3 {
+            color: #167caf;
+            font-size: 18px;
+            margin: 18px 0 8px;
+            border-bottom: 1px solid #e4edf3;
+            padding-bottom: 5px;
+        }
+        .eq-box {
+            background: #f2f8fc;
+            border: 1px solid #d5e6f2;
+            border-left: 4px solid #087fbd;
+            border-radius: 7px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            color: #145b82;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 17px;
+            line-height: 1.75;
+            overflow-x: auto;
+        }
+        .circuit-diagram {
+            background: #f9fbfd;
+            border: 1px solid #dce5ec;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 14px 0;
+            text-align: center;
+        }
+        .circuit-diagram svg {
+            max-width: 100%;
+            height: auto;
+        }
+        .circuit-caption {
+            font-size: 13px;
+            color: #5b6f82;
+            margin-top: 6px;
+        }
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+        .param-table th, .param-table td {
+            border: 1px solid #dce5ec;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        .param-table th {
+            background: #f0f6fa;
+            color: #167caf;
+        }
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        .nav-footer a {
+            text-decoration: none;
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: 14px;
+            background: #087fbd;
+            color: #fff;
+        }
+        .nav-footer a.alt {
+            background: #fff;
+            color: #087fbd;
+            border: 1px solid #087fbd;
+        }
