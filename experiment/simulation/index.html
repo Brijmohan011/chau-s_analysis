@@ -64,15 +64,204 @@
 
             <section class="page" id="theory">
                 <div class="card">
-                    <h2>Theory of Chua’s Circuit</h2>
-                    <p>Chua’s circuit is a third-order autonomous nonlinear electronic system. A common dimensionless
-                        model is:</p>
-                    <div class="formula">ẋ = α [ y − x − g(x) ]<br>ẏ = x − y + z<br>ż = −β y</div>
-                    <p>Here α and β are system parameters, while g(x) is a piecewise-linear nonlinear function
-                        representing the Chua diode characteristic.</p>
-                    <div class="formula">g(x) = m₁x + ½(m₀−m₁)(|x+1|−|x−1|)</div>
-                    <div class="notice">The attractor depends on the selected parameters and initial conditions.
-                        Different values may produce periodic or chaotic behavior.</div>
+    
+    <header>
+        <div class="hamb">☰</div>
+        <div class="brand">
+            <div class="flask"><img src="images/Screenshot 2026-12-08 230229.png" alt="Virtual Labs Logo"></div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">Engineering <span>›</span> Electronics &amp; Communication <span>›</span> Experiments</div>
+
+    <div class="shell">
+        <aside id="side">
+            <button onclick="location.href='index.html'">Aim</button>
+            <button class="active">Theory</button>
+            <button onclick="location.href='index.html'">Pretest</button>
+            <button onclick="location.href='index.html'">Procedure</button>
+            <button onclick="location.href='index.html'">Simulation</button>
+            <button onclick="location.href='index.html'">Observation</button>
+            <button onclick="location.href='index.html'">Posttest</button>
+            <button onclick="location.href='index.html'">References</button>
+            <button onclick="location.href='index.html'">Feedback</button>
+        </aside>
+
+        <main>
+            <h1>Chua’s Circuit Analysis for Electronic Chaos Generation</h1>
+
+            <div class="theory-container">
+                <div class="card theory-section">
+                    <h2>◉ Theory of Chua’s Circuit</h2>
+                    <p>
+                        <b>Chua’s circuit</b> (invented by Leon O. Chua in 1983) is the simplest autonomous, third-order
+                        nonlinear electronic circuit capable of generating deterministic chaos. Unlike stochastic
+                        systems driven by random external noise, Chua’s circuit produces complex, aperiodic waveforms
+                        and strange attractors purely from its internal nonlinear dynamics.
+                    </p>
+
+                    <h3>1. Circuit Topology &amp; Essential Components</h3>
+                    <p>
+                        By the Poincaré–Bendixson theorem, an autonomous continuous-time dynamical system must have at
+                        least <b>three state variables</b> and a nonlinear element to exhibit chaos. Chua’s circuit
+                        satisfies this minimal condition using five passive and active elements:
+                    </p>
+                    <ul>
+                        <li><b>Two Linear Capacitors (C₁, C₂):</b> Store electrostatic energy and define state voltages <i>v₁(t)</i> and <i>v₂(t)</i>.</li>
+                        <li><b>One Linear Inductor (L):</b> Stores magnetic flux and defines the third state variable, inductor current <i>i<sub>L</sub>(t)</i>.</li>
+                        <li><b>One Linear Resistor (R):</b> Connects the two capacitive nodes and controls energy coupling.</li>
+                        <li><b>Chua’s Diode (N<sub>R</sub>):</b> A two-terminal, locally active, piecewise-linear nonlinear resistor connected across <i>C₁</i> that injects energy to sustain chaotic oscillations.</li>
+                    </ul>
+
+                    <div class="circuit-diagram">
+                        <svg width="680" height="220" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Top rail -->
+                            <line x1="90" y1="45" x2="260" y2="45" stroke="#26384a" stroke-width="2.2"/>
+                            <!-- Resistor R -->
+                            <rect x="260" y="34" width="80" height="22" fill="#e8f4fb" stroke="#087fbd" stroke-width="2" rx="3"/>
+                            <text x="300" y="49" text-anchor="middle" font-size="13" font-weight="bold" fill="#087fbd">R</text>
+                            <line x1="340" y1="45" x2="540" y2="45" stroke="#26384a" stroke-width="2.2"/>
+
+                            <!-- Ground rail -->
+                            <line x1="90" y1="175" x2="540" y2="175" stroke="#26384a" stroke-width="2.2"/>
+                            <!-- Ground symbol -->
+                            <line x1="315" y1="175" x2="315" y2="192" stroke="#26384a" stroke-width="2"/>
+                            <line x1="300" y1="192" x2="330" y2="192" stroke="#26384a" stroke-width="2"/>
+                            <line x1="305" y1="198" x2="325" y2="198" stroke="#26384a" stroke-width="2"/>
+                            <line x1="310" y1="204" x2="320" y2="204" stroke="#26384a" stroke-width="2"/>
+
+                            <!-- Branch 1: Chua's Diode NR -->
+                            <line x1="90" y1="45" x2="90" y2="80" stroke="#26384a" stroke-width="2"/>
+                            <rect x="64" y="80" width="52" height="60" fill="#fff4ea" stroke="#f58220" stroke-width="2" rx="4"/>
+                            <text x="90" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#c85a00">Chua’s</text>
+                            <text x="90" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#c85a00">Diode N<tspan dy="3" font-size="9">R</tspan></text>
+                            <line x1="90" y1="140" x2="90" y2="175" stroke="#26384a" stroke-width="2"/>
+
+                            <!-- Branch 2: Capacitor C1 -->
+                            <line x1="210" y1="45" x2="210" y2="98" stroke="#26384a" stroke-width="2"/>
+                            <line x1="192" y1="98" x2="228" y2="98" stroke="#087fbd" stroke-width="3"/>
+                            <line x1="192" y1="112" x2="228" y2="112" stroke="#087fbd" stroke-width="3"/>
+                            <text x="236" y="110" font-size="13" font-weight="bold" fill="#167caf">C₁ (v₁)</text>
+                            <line x1="210" y1="112" x2="210" y2="175" stroke="#26384a" stroke-width="2"/>
+
+                            <!-- Branch 3: Capacitor C2 -->
+                            <line x1="395" y1="45" x2="395" y2="98" stroke="#26384a" stroke-width="2"/>
+                            <line x1="377" y1="98" x2="413" y2="98" stroke="#087fbd" stroke-width="3"/>
+                            <line x1="377" y1="112" x2="413" y2="112" stroke="#087fbd" stroke-width="3"/>
+                            <text x="421" y="110" font-size="13" font-weight="bold" fill="#167caf">C₂ (v₂)</text>
+                            <line x1="395" y1="112" x2="395" y2="175" stroke="#26384a" stroke-width="2"/>
+
+                            <!-- Branch 4: Inductor L -->
+                            <line x1="540" y1="45" x2="540" y2="75" stroke="#26384a" stroke-width="2"/>
+                            <path d="M540,75 C556,75 556,91 540,91 C556,91 556,107 540,107 C556,107 556,123 540,123 C556,123 556,139 540,139" fill="none" stroke="#087fbd" stroke-width="2.5"/>
+                            <text x="562" y="111" font-size="13" font-weight="bold" fill="#167caf">L (i<tspan dy="3" font-size="10">L</tspan><tspan dy="-3">)</tspan></text>
+                            <line x1="540" y1="139" x2="540" y2="175" stroke="#26384a" stroke-width="2"/>
+
+                            <!-- Nodes -->
+                            <circle cx="210" cy="45" r="4" fill="#26384a"/>
+                            <circle cx="395" cy="45" r="4" fill="#26384a"/>
+                            <circle cx="210" cy="175" r="4" fill="#26384a"/>
+                            <circle cx="395" cy="175" r="4" fill="#26384a"/>
+                        </svg>
+                        <div class="circuit-caption">Figure 1: Schematic topology of the classic autonomous Chua’s circuit.</div>
+                    </div>
+
+                    <h3>2. Governing Circuit Differential Equations</h3>
+                    <p>
+                        Applying Kirchhoff’s Current Law (KCL) at the two capacitor nodes and Kirchhoff’s Voltage Law
+                        (KVL) across the inductor loop produces three coupled first-order ordinary differential equations:
+                    </p>
+                    <div class="eq-box">
+                        C₁ (dv₁ / dt) = (1 / R)(v₂ − v₁) − f(v₁)<br>
+                        C₂ (dv₂ / dt) = (1 / R)(v₁ − v₂) + i<sub>L</sub><br>
+                        L (di<sub>L</sub> / dt) = −v₂
+                    </div>
+                    <p>
+                        Here, <i>f(v₁)</i> represents the three-segment piecewise-linear Voltage–Current (V–I)
+                        characteristic of Chua’s diode with inner slope <i>G<sub>a</sub></i>, outer slope
+                        <i>G<sub>b</sub></i>, and breakpoint voltage <i>B<sub>p</sub></i>:
+                    </p>
+                    <div class="eq-box">
+                        f(v₁) = G<sub>b</sub>v₁ + ½ (G<sub>a</sub> − G<sub>b</sub>) ( |v₁ + B<sub>p</sub>| − |v₁ − B<sub>p</sub>| )
+                    </div>
+
+                    <h3>3. Dimensionless State-Space Model</h3>
+                    <p>
+                        Using the normalized variables <i>x = v₁ / B<sub>p</sub></i>, <i>y = v₂ / B<sub>p</sub></i>,
+                        <i>z = i<sub>L</sub>R / B<sub>p</sub></i>, and dimensionless time <i>τ = t / (RC₂)</i>, the
+                        circuit equations simplify to the standard form implemented in the simulation:
+                    </p>
+                    <div class="eq-box">
+                        dx / dτ = α [ y − x − g(x) ]<br>
+                        dy / dτ = x − y + z<br>
+                        dz / dτ = −β y
+                    </div>
+                    <p>where the normalized piecewise-linear nonlinearity <i>g(x)</i> is defined as:</p>
+                    <div class="eq-box">
+                        g(x) = m₁x + ½ (m₀ − m₁) ( |x + 1| − |x − 1| )
+                    </div>
+
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Physical Definition</th>
+                                <th>Default Chaotic Value</th>
+                                <th>Role in Dynamics</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>α</b></td>
+                                <td>C₂ / C₁</td>
+                                <td>15.6</td>
+                                <td>Controls bifurcation route and coupling strength</td>
+                            </tr>
+                            <tr>
+                                <td><b>β</b></td>
+                                <td>R²C₂ / L</td>
+                                <td>28.0</td>
+                                <td>Governs natural oscillation frequency of LC loop</td>
+                            </tr>
+                            <tr>
+                                <td><b>m₀</b></td>
+                                <td>R · G<sub>a</sub></td>
+                                <td>−1.143</td>
+                                <td>Inner negative slope of Chua’s diode (|x| &lt; 1)</td>
+                            </tr>
+                            <tr>
+                                <td><b>m₁</b></td>
+                                <td>R · G<sub>b</sub></td>
+                                <td>−0.714</td>
+                                <td>Outer negative slope of Chua’s diode (|x| &gt; 1)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>4. Bifurcation Route &amp; Double-Scroll Attractor</h3>
+                    <ul>
+                        <li><b>Period-Doubling Cascade:</b> As parameter <i>α</i> is gradually increased from small values, the circuit transitions from a stable equilibrium point to a periodic limit cycle, undergoes period-doubling bifurcations (Period-1 → Period-2 → Period-4), enters a single-scroll Rössler-type spiral attractor, and finally merges into the <b>double-scroll chaotic attractor</b> at <i>α ≈ 15.6</i>.</li>
+                        <li><b>Sensitive Dependence on Initial Conditions:</b> Two trajectories initialized with infinitesimally close voltages diverge exponentially over time (positive largest Lyapunov exponent) while remaining bounded within the attractor.</li>
+                        <li><b>Broadband Frequency Spectrum:</b> Unlike periodic sine waves that show discrete spectral lines, chaotic signals from Chua’s circuit produce a continuous, noise-like broadband spectrum useful in secure chaos-based communications and random signal generation.</li>
+                    </ul>
+
+                    <div class="notice">
+                        <b>Key Takeaway:</b> Chaos in Chua’s circuit does not come from external noise—it emerges
+                        deterministically from the interaction between three energy-storage elements (C₁, C₂, L) and
+                        the locally active piecewise-linear resistance of Chua’s diode.
+                    </div>
+
+                    <div class="nav-footer">
+                        <a href="index.html" class="alt">← Back to Experiment</a>
+                        <a href="index.html">Proceed to Simulation →</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>© Virtual Labs | Electronics &amp; Communication · Chua’s Circuit Analysis</footer>
+
                 </div>
             </section>
             <section class="page" id="pretest">
