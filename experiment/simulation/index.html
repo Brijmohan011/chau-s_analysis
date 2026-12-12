@@ -21,7 +21,7 @@
         <aside id="side">
             <button class="active" data-page="aim">Aim</button><button data-page="theory">Theory</button><button
                 data-page="pretest">Pretest</button><button data-page="procedure">Procedure</button><button
-                data-page="simulation">Simulation</button><button data-page="observation">Observation</button><button
+                 data-page="simulation">Simulation</button><!--<button data-page="observation">Observation</button>--><button 
                 data-page="posttest">Posttest</button><button data-page="references">References</button><button
                 data-page="feedback">Feedback</button>
         </aside>
@@ -291,12 +291,9 @@
                                 <p style="font-size:12px;color:#637789;margin:8px 2px">Phase portrait: x₁ versus x₂
                                     (dimensionless state variables)</p>
                             </div>
+                       
                         </div>
-                    </div>
-                </div>
-            </section>
-            <section class="page" id="observation">
-                <div class="card">
+                   <div class="card">
                     <h2>Observation Table</h2>
                     <p>Record your observations while varying one parameter at a time.</p>
                     <table>
@@ -320,7 +317,35 @@
                     <div class="actions"><button class="btn" style="max-width:180px" onclick="addObs()">Add observation
                             row</button></div>
                 </div>
+                   </div>
+                </div>
             </section>
+            <!-- <section class="page" id="observation">
+                <div class="card">
+                    <h2>Observation Table</h2>
+                    <p>Record your observations while varying one parameter at a time.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Trial</th>
+                                <th>α</th>
+                                <th>β</th>
+                                <th>Observed behavior</th>
+                            </tr>
+                        </thead>
+                        <tbody id="obs">
+                            <tr>
+                                <td>1</td>
+                                <td>15.6</td>
+                                <td>28</td>
+                                <td>Double-scroll (illustrative)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="actions"><button class="btn" style="max-width:180px" onclick="addObs()">Add observation
+                            row</button></div>
+                </div> 
+            </section>-->
             <section class="page" id="posttest">
                 <div class="card quiz">
                     <h2>Posttest</h2>
